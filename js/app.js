@@ -48,12 +48,19 @@ const MEDAL_NAME = { gold: "Gold", silver: "Silber", bronze: "Bronze" };
 const spokenText = (p, v) => (p.settings.speech === "digital" ? digitalText(v) : analogText(v));
 const writtenText = (p, v) => (p.settings.speech === "digital" ? digitalDigits(v) : analogText(v));
 
+const teacherApi = {
+  getState,
+  setState,
+  show: (bar, ...content) => { leaveScreen(); show(bar, ...content); },
+  done: () => renderStart(),
+};
+
 // ---------- Start ----------
 export function renderStart() {
   leaveScreen();
   const bar = [
     h("h1", {}, "Uhr stellen"),
-    h("button", { class: "icon-btn", "aria-label": "Lehrpersonenmodus", html: gearIcon, onclick: () => openTeacher(renderStart) }),
+    h("button", { class: "icon-btn", "aria-label": "Lehrpersonenmodus", html: gearIcon, onclick: () => openTeacher(teacherApi) }),
   ];
   if (!state.profiles.length) {
     show(bar, h("p", { class: "empty" }, "Noch keine Kinder angelegt.", h("br"), "Die Lehrperson tippt oben rechts auf das Zahnrad."));
