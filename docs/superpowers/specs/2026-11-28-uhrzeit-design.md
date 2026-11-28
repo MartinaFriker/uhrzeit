@@ -146,8 +146,11 @@ können nicht beide aus sein; die App verhindert das.)*
 - Sperre (Auftrag sagt nur «geschützt mit Rechnung»): Rechenaufgabe mit Zifferneingabe,
   nach falscher Antwort neue Aufgabe, keine Sperrfrist, für Kinder der Unterstufe zu schwer (z. B. «7 × 8 + 13»).
   Vorlage: `gate.js` aus dem Sprechbrett, verschärft.
-- Kinder anlegen, bearbeiten, löschen: Name + Avatar aus einer festen Auswahl von ~16
-  Tierbildern (Emoji). Keine Fotos. *(Annahme)*
+- Kinder anlegen, bearbeiten, löschen: Name + Avatar aus einer festen Auswahl von ~20
+  Figuren im Comicstil (Martina: keine Tierbilder, damit es für ältere Schüler nicht «kindisch»
+  wirkt). Eigene SVG-Zeichnungen in der App, keine bekannten Comicfiguren, keine Fotos.
+  Vielfältig: verschiedene Hautfarben, Frisuren, Brillen, Mützen/Kopftuch, Ausdruck eher
+  «cool» als «süss». Keine externen Bilddienste. *(Anzahl und Ausführung: Annahme)*
 - Einstellungen pro Kind:
   - welche Niveaus offen sind (von Hand öffnen/sperren, überschreibt die Automatik)
   - Medaille fürs automatische Freischalten (Bronze / Silber / Gold)
