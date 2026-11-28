@@ -116,7 +116,11 @@ export function createClock(container, { numbers = "all", interactive = true, on
       const nearCentre = pointRadius(e) < 55;
       const which = nearCentre && dHour < 30 && dHour <= dMin + 10 ? "hour" : dMin <= dHour ? "minute" : "hour";
       drag = { which, angle, raw: value, id: e.pointerId };
-      svg.setPointerCapture(e.pointerId);
+      try {
+        svg.setPointerCapture(e.pointerId);
+      } catch {
+        // Synthetic or already released pointers cannot be captured; dragging still works.
+      }
       (which === "hour" ? hourHand : minuteHand).classList.add("active");
     });
     svg.addEventListener("pointermove", (e) => {
