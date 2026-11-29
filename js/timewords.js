@@ -1,4 +1,4 @@
-// Turn a clock value (minutes since 12:00, 0-715) into German (Swiss) time phrases.
+// Turn a clock value (minutes since 12:00, 0-719) into German (Swiss) time phrases.
 
 const ONES = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun",
   "zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];

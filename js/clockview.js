@@ -1,5 +1,5 @@
-// SVG clock with coupled hands that can be dragged with finger or mouse.
-import { handAngles, angleFromPoint, dragMinute, dragHour, snap } from "./clockmath.js";
+// SVG clock with coupled hands: the child turns the minute hand, the hour hand follows.
+import { handAngles, angleFromPoint, dragMinute, snap } from "./clockmath.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const R = 95;
@@ -8,11 +8,6 @@ const el = (name, attrs = {}) => {
   const n = document.createElementNS(NS, name);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   return n;
-};
-
-const angularDistance = (a, b) => {
-  const d = Math.abs(a - b) % 360;
-  return d > 180 ? 360 - d : d;
 };
 
 export function createClock(container, { numbers = "all", interactive = true, onChange } = {}) {
@@ -42,7 +37,6 @@ export function createClock(container, { numbers = "all", interactive = true, on
 
   const hourHand = el("g", { class: "hand hand-hour" });
   hourHand.appendChild(el("line", { x1: 0, y1: 10, x2: 0, y2: -48 }));
-  hourHand.appendChild(el("line", { x1: 0, y1: 10, x2: 0, y2: -48, class: "grab" }));
   const minuteHand = el("g", { class: "hand hand-minute" });
   minuteHand.appendChild(el("line", { x1: 0, y1: 12, x2: 0, y2: -78 }));
   minuteHand.appendChild(el("line", { x1: 0, y1: 12, x2: 0, y2: -78, class: "grab" }));
@@ -92,43 +86,31 @@ export function createClock(container, { numbers = "all", interactive = true, on
     });
   }
 
-  // Dragging: whichever hand is angularly closer to the touch is grabbed; movement is relative.
+  // Dragging anywhere on the clock turns the minute hand; movement is relative.
   let drag = null;
   const pointAngle = (e) => {
     const box = svg.getBoundingClientRect();
     return angleFromPoint(box.left + box.width / 2, box.top + box.height / 2, e.clientX, e.clientY);
-  };
-  const pointRadius = (e) => {
-    const box = svg.getBoundingClientRect();
-    const dx = e.clientX - (box.left + box.width / 2);
-    const dy = e.clientY - (box.top + box.height / 2);
-    return (Math.hypot(dx, dy) / (box.width / 2)) * 100;
   };
 
   if (interactive) {
     svg.addEventListener("pointerdown", (e) => {
       if (anim || svg.classList.contains("locked")) return;
       e.preventDefault();
-      const angle = pointAngle(e);
-      const { minute, hour } = handAngles(value);
-      const dMin = angularDistance(angle, minute);
-      const dHour = angularDistance(angle, hour);
-      const nearCentre = pointRadius(e) < 55;
-      const which = nearCentre && dHour < 30 && dHour <= dMin + 10 ? "hour" : dMin <= dHour ? "minute" : "hour";
-      drag = { which, angle, raw: value, id: e.pointerId };
+      drag = { angle: pointAngle(e), raw: value, id: e.pointerId };
       try {
         svg.setPointerCapture(e.pointerId);
       } catch {
         // Synthetic or already released pointers cannot be captured; dragging still works.
       }
-      (which === "hour" ? hourHand : minuteHand).classList.add("active");
+      minuteHand.classList.add("active");
     });
     svg.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       // A running reveal animation or a locked clock ignores a finger that is still down.
       if (anim || svg.classList.contains("locked")) return;
       const angle = pointAngle(e);
-      drag.raw = (drag.which === "hour" ? dragHour : dragMinute)(drag.raw, drag.angle, angle);
+      drag.raw = dragMinute(drag.raw, drag.angle, angle);
       drag.angle = angle;
       const next = snap(drag.raw);
       if (next !== value) {
@@ -139,7 +121,6 @@ export function createClock(container, { numbers = "all", interactive = true, on
     });
     const end = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      hourHand.classList.remove("active");
       minuteHand.classList.remove("active");
       drag = null;
     };

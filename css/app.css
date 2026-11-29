@@ -109,7 +109,7 @@ main { flex: 1; padding: 8px 20px max(24px, env(safe-area-inset-bottom)); width:
 .hand .grab { stroke: transparent; stroke-width: 28; }
 .hand.active line:first-child { filter: drop-shadow(0 0 4px rgba(0,0,0,0.35)); }
 .hub { fill: var(--ink); }
-.clock.interactive .hand { cursor: grab; }
+.clock.interactive { cursor: grab; }
 .clock.good .clock-face { stroke: var(--good); stroke-width: 7; }
 .clock.bad .clock-face { stroke: var(--warn); stroke-width: 7; }
 

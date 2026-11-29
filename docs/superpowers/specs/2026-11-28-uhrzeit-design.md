@@ -84,11 +84,11 @@ was geübt wird. Vorbilder (nur Ideen, nicht das Design): «Moji Uhrenschule», 
 
 ### Uhr
 
-- Der Uhrzustand ist ein einziger Wert: Minuten seit 12:00 (0–715, Schritte von 5).
+- Der Uhrzustand ist ein einziger Wert: Minuten seit 12:00 (0–719, Schritte von 1 Minute; Zielzeiten bleiben 5-Minuten-Zeiten).
 - Minutenzeiger ziehen: Wert ändert sich mit der Drehung; über die 12 hinaus wechselt die Stunde.
-  Rastet in 5-Minuten-Schritten ein.
-- Stundenzeiger ziehen: grobe Verstellung desselben Werts (30° = 1 Stunde); der Minutenzeiger
-  dreht entsprechend mit. Rastet ebenfalls in 5-Minuten-Schritten ein.
+  Rastet in 1-Minuten-Schritten ein (Änderung 2026-11-29).
+- Nur der Minutenzeiger lässt sich drehen (ziehen irgendwo auf der Uhr dreht ihn); der
+  Stundenzeiger dreht nur mit (Änderung 2026-11-29).
 - Der Stundenzeiger steht immer fliessend zwischen den Stunden (bei x:30 genau in der Mitte).
 - Jede Aufgabe beginnt bei 12:00 (ist das Ziel 12:00, beginnt sie bei 6:00). *(Annahme)*
 - Zifferblatt: Zahlen 1–12 und Minutenstriche; Zahlenanzeige pro Kind einstellbar (siehe unten).
@@ -144,7 +144,7 @@ können nicht beide aus sein; die App verhindert das.)*
 ### Lehrpersonenmodus
 
 - Sperre (Auftrag sagt nur «geschützt mit Rechnung»): Rechenaufgabe mit Zifferneingabe,
-  nach falscher Antwort neue Aufgabe, keine Sperrfrist, für Kinder der Unterstufe zu schwer (z. B. «7 × 8 + 13»).
+  nach falscher Antwort neue Aufgabe, keine Sperrfrist, eine einzige Plus- oder Minusaufgabe, bis 20 oder bis 100 ohne Zehnerübergang, keine Kettenrechnung (z. B. «43 + 25», Änderung 2026-11-29).
   Vorlage: `gate.js` aus dem Sprechbrett, verschärft.
 - Kinder anlegen, bearbeiten, löschen: Name + Avatar aus einer festen Auswahl von ~20
   Figuren im Comicstil (Martina: keine Tierbilder, damit es für ältere Schüler nicht «kindisch»

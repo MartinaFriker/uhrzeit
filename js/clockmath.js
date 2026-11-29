@@ -1,5 +1,5 @@
 // Geometry of a clock with coupled hands. The whole clock is one value:
-// minutes since 12:00 (0-715). Angles are degrees, 0 = 12 o'clock, clockwise.
+// minutes since 12:00 (0-719). Angles are degrees, 0 = 12 o'clock, clockwise.
 
 const wrap720 = (v) => ((v % 720) + 720) % 720;
 
@@ -24,9 +24,8 @@ function angleDelta(from, to) {
 
 // Raw values stay continuous while dragging; snap() gives the shown value.
 export const dragMinute = (raw, prevAngle, newAngle) => raw + angleDelta(prevAngle, newAngle) / 6;
-export const dragHour = (raw, prevAngle, newAngle) => raw + angleDelta(prevAngle, newAngle) * 2;
 
-export const snap = (raw) => wrap720(Math.round(raw / 5) * 5);
+export const snap = (raw) => wrap720(Math.round(raw));
 
 export const isCorrect = (value, target) => wrap720(value) === wrap720(target);
 
