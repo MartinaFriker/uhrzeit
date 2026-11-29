@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createStore, normalizeSettings, newProfile, exportState, parseImport, DEFAULT_SETTINGS } from "../js/store.js";
+import { createStore, normalizeSettings, newProfile, exportState, parseImport, DEFAULT_SETTINGS, setLevelOpen } from "../js/store.js";
 
 const fakeStorage = (init = {}) => {
   const data = { ...init };
@@ -76,4 +76,18 @@ test("import with broken settings gives the German error or loads cleanly", () =
 test("teacher-locked levels are kept, sorted and never include level 1", () => {
   assert.deepEqual(normalizeSettings({ locked: [8, 8, 1, 3, 99] }).locked, [3, 8]);
   assert.deepEqual(normalizeSettings({ open: [1, 3], locked: [3] }).open, [1]);
+});
+
+test("opening a level also opens every level below it", () => {
+  const s = normalizeSettings({ open: [1, 2], locked: [3, 7] });
+  const next = normalizeSettings({ ...s, ...setLevelOpen(s, 5, true) });
+  assert.deepEqual([...next.open].sort((a, b) => a - b), [1, 2, 3, 4, 5]);
+  assert.deepEqual(next.locked, [7]);
+});
+
+test("closing a level closes only that level", () => {
+  const s = normalizeSettings({ open: [1, 2, 3, 4, 5] });
+  const next = normalizeSettings({ ...s, ...setLevelOpen(s, 3, false) });
+  assert.deepEqual([...next.open].sort((a, b) => a - b), [1, 2, 4, 5]);
+  assert.deepEqual(next.locked, [3]);
 });

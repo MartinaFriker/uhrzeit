@@ -47,6 +47,18 @@ export function normalizeSettings(s) {
 const makeId = () =>
   globalThis.crypto?.randomUUID?.() ?? `p${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
 
+// Teacher ticks a level: it and every level below it open. Unticking closes only that level.
+export function setLevelOpen(settings, id, on) {
+  if (!on) {
+    return { open: settings.open.filter((x) => x !== id), locked: [...settings.locked, id] };
+  }
+  const below = Array.from({ length: id }, (_, i) => i + 1);
+  return {
+    open: [...new Set([...settings.open, ...below])],
+    locked: settings.locked.filter((x) => x > id),
+  };
+}
+
 export function newProfile(name, avatar) {
   return { id: makeId(), name: String(name).trim(), avatar, settings: normalizeSettings({}), stats: {} };
 }

@@ -1,7 +1,7 @@
 // Teacher mode: maths gate, children list, per-child settings and progress, backup.
 import { h } from "./dom.js";
 import { makeChallenge } from "./gate.js";
-import { normalizeSettings, newProfile, exportState, parseImport } from "./store.js";
+import { normalizeSettings, newProfile, exportState, parseImport, setLevelOpen } from "./store.js";
 import { LEVELS } from "./levels.js";
 import { AVATARS, avatarSvg } from "./avatars.js";
 
@@ -176,10 +176,7 @@ function renderEdit(api, profileId) {
       const open = h("input", { type: "checkbox", class: "switch", "aria-label": `Niveau ${l.id} offen` });
       open.checked = s.open.includes(l.id);
       open.disabled = l.id === 1;
-      open.addEventListener("change", () =>
-        set(open.checked
-          ? { open: [...s.open, l.id], locked: s.locked.filter((x) => x !== l.id) }
-          : { open: s.open.filter((x) => x !== l.id), locked: [...s.locked, l.id] }));
+      open.addEventListener("change", () => set(setLevelOpen(s, l.id, open.checked)));
       const count = h("input", { type: "number", min: "1", max: "20", value: String(s.counts[l.id]), "aria-label": `Aufgaben Niveau ${l.id}` });
       count.addEventListener("change", () => set({ counts: { ...s.counts, [l.id]: Number(count.value) } }));
       return h("tr", {},
