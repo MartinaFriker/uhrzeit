@@ -25,7 +25,8 @@ export function recordRound(profile, levelId, firstTry, total) {
   let unlocked = null;
   const next = levelId + 1;
   const earned = MEDAL_RANK[medal] >= MEDAL_RANK[profile.settings.unlockMedal || "silver"];
-  if (earned && next <= LAST_LEVEL && !open.includes(next)) {
+  const lockedByTeacher = (profile.settings.locked || []).includes(next);
+  if (earned && !lockedByTeacher && next <= LAST_LEVEL && !open.includes(next)) {
     open = [...open, next].sort((a, b) => a - b);
     unlocked = next;
   }

@@ -177,7 +177,9 @@ function renderEdit(api, profileId) {
       open.checked = s.open.includes(l.id);
       open.disabled = l.id === 1;
       open.addEventListener("change", () =>
-        set({ open: open.checked ? [...s.open, l.id] : s.open.filter((x) => x !== l.id) }));
+        set(open.checked
+          ? { open: [...s.open, l.id], locked: s.locked.filter((x) => x !== l.id) }
+          : { open: s.open.filter((x) => x !== l.id), locked: [...s.locked, l.id] }));
       const count = h("input", { type: "number", min: "1", max: "20", value: String(s.counts[l.id]), "aria-label": `Aufgaben Niveau ${l.id}` });
       count.addEventListener("change", () => set({ counts: { ...s.counts, [l.id]: Number(count.value) } }));
       return h("tr", {},

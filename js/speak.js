@@ -8,15 +8,16 @@ function germanVoice() {
 }
 synth()?.getVoices();
 
-// Returns false when speech is not available at all, so the caller can show the text instead.
+// Returns false when there is no German voice, so the caller shows the text instead.
 export function speak(text) {
   const s = synth();
   if (!s || typeof SpeechSynthesisUtterance === "undefined") return false;
-  s.cancel();
-  const u = new SpeechSynthesisUtterance(text);
   const voice = germanVoice();
-  if (voice) u.voice = voice;
-  u.lang = voice?.lang ?? "de-DE";
+  if (!voice) return false;
+  if (s.speaking || s.pending) s.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice;
+  u.lang = voice.lang;
   u.rate = 0.9;
   s.speak(u);
   return true;

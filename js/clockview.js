@@ -125,6 +125,8 @@ export function createClock(container, { numbers = "all", interactive = true, on
     });
     svg.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
+      // A running reveal animation or a locked clock ignores a finger that is still down.
+      if (anim || svg.classList.contains("locked")) return;
       const angle = pointAngle(e);
       drag.raw = (drag.which === "hour" ? dragHour : dragMinute)(drag.raw, drag.angle, angle);
       drag.angle = angle;
@@ -152,7 +154,10 @@ export function createClock(container, { numbers = "all", interactive = true, on
     setValue,
     getValue: () => value,
     setNumbers,
-    lock: (on) => svg.classList.toggle("locked", on),
+    lock: (on) => {
+      svg.classList.toggle("locked", on);
+      if (on) drag = null;
+    },
     destroy: () => { if (anim) cancelAnimationFrame(anim); svg.remove(); },
   };
 }

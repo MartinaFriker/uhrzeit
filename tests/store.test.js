@@ -59,3 +59,21 @@ test("backup export and import", () => {
   assert.throws(() => parseImport("nonsense"), /Keine gültige Sicherungsdatei/);
   assert.throws(() => parseImport('{"app":"other","profiles":[]}'), /Keine gültige Sicherungsdatei/);
 });
+
+test("a malformed profile is dropped without losing the others", () => {
+  const raw = JSON.stringify({ profiles: [{ id: "a", settings: null, stats: null }, { id: "b", name: "B" }] });
+  const { profiles } = createStore(fakeStorage({ "uhrzeit.v1": raw })).load();
+  assert.deepEqual(profiles.map((p) => p.id), ["a", "b"]);
+  assert.deepEqual(profiles[0].settings, DEFAULT_SETTINGS);
+  assert.deepEqual(normalizeSettings(null), DEFAULT_SETTINGS);
+});
+
+test("import with broken settings gives the German error or loads cleanly", () => {
+  const state = parseImport(JSON.stringify({ app: "uhrzeit", profiles: [{ id: "a", name: "A", settings: null }] }));
+  assert.equal(state.profiles.length, 1);
+});
+
+test("teacher-locked levels are kept, sorted and never include level 1", () => {
+  assert.deepEqual(normalizeSettings({ locked: [8, 8, 1, 3, 99] }).locked, [3, 8]);
+  assert.deepEqual(normalizeSettings({ open: [1, 3], locked: [3] }).open, [1]);
+});

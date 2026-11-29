@@ -47,3 +47,11 @@ test("stats accumulate and keep the best medal; input profile untouched", () => 
   assert.deepEqual(p0.stats, {});
   assert.deepEqual(p0.settings.open, [1]);
 });
+
+test("a level the teacher locked is not reopened automatically", () => {
+  const p = profile("silver", [1, 2, 3, 4, 5, 6, 7]);
+  p.settings.locked = [8];
+  const r = recordRound(p, 7, 5, 5);
+  assert.equal(r.unlocked, null);
+  assert.ok(!r.profile.settings.open.includes(8));
+});
