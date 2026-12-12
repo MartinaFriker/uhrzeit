@@ -1,7 +1,8 @@
 // Service worker: keeps the app usable offline and installable.
 // Raise VERSION whenever an app file changes, so devices load the new version.
-const VERSION = "v3";
-const APP_CACHE = "uhrzeit-app-" + VERSION;
+const VERSION = "v4";
+const APP_PREFIX = "uhrzeit-app-";
+const APP_CACHE = APP_PREFIX + VERSION;
 
 const APP_FILES = [
   "./",
@@ -33,10 +34,11 @@ self.addEventListener("install", (event) => {
   );
 });
 
+// All apps share one web address and one cache storage: delete only this app's old versions.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== APP_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(APP_PREFIX) && k !== APP_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
